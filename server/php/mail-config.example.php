@@ -7,9 +7,9 @@
  */
 return [
     // Hostinger SMTP: smtp.hostinger.com, port 465 with 'ssl' (or 587 with 'tls')
-    'smtp_host' => 'smtp.gmail.com',
-    'smtp_port' => 587,
-    'smtp_secure' => 'tls',                 // 'ssl' or 'tls'
+    'smtp_host' => 'smtp.hostinger.com',
+    'smtp_port' => 465,
+    'smtp_secure' => 'ssl',                 // 'ssl' or 'tls'
     'smtp_user' => 'testmaildigitalnock@gmail.com',
     'smtp_pass' => 'hknh xgym mhmr oomx',
 

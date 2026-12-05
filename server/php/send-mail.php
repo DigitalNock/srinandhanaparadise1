@@ -274,7 +274,11 @@ function smtp_send(array $c, array $to, array $cc, string $subject, string $html
     }
     $cmd('AUTH LOGIN', [334]);
     $cmd(base64_encode((string) $c['smtp_user']), [334], 'username');
-    $cmd(base64_encode((string) $c['smtp_pass']), [235], 'password');
+    $pass = (string) $c['smtp_pass'];
+    if (stripos($host, 'gmail.com') !== false) {
+        $pass = str_replace(' ', '', $pass); // Gmail app passwords are shown with spaces
+    }
+    $cmd(base64_encode($pass), [235], 'password');
     $cmd('MAIL FROM:<' . $c['from_email'] . '>', [250]);
     foreach (array_merge($to, $cc) as $rcpt) {
         $cmd("RCPT TO:<$rcpt>", [250, 251]);

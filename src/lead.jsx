@@ -96,6 +96,11 @@ function readUtm() {
   } catch { return {} }
 }
 
+// Vercel runs api/send-mail.js; Hostinger / XAMPP run send-mail.php.
+// Set VITE_MAIL_ENDPOINT to override (e.g. a custom domain on Vercel: /api/send-mail).
+const MAIL_ENDPOINT = import.meta.env.VITE_MAIL_ENDPOINT ||
+  (typeof location !== 'undefined' && location.hostname.endsWith('.vercel.app') ? '/api/send-mail' : './send-mail.php')
+
 const PHONE_RE = /^(?:\+?91)?[6-9]\d{9}$/
 
 const CONFIG_OPTIONS = ['2 BHK (1205 – 1240 sq.ft)', '3 BHK (1475 – 1655 sq.ft)', 'Not decided yet']
@@ -132,7 +137,7 @@ export function LeadForm({ source, button = 'Send enquiry', showMessage = false,
     setStatus('sending')
     setServerMsg('')
     try {
-      const res = await fetch('./send-mail.php', {
+      const res = await fetch(MAIL_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

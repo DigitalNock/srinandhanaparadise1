@@ -2,3 +2,8 @@ node_modules
 dist
 leads
 .DS_Store
+server/php/mail-config.php
+server/php/leads
+.env
+.env.local
+.vercel
