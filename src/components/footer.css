@@ -1,0 +1,103 @@
+/* Footer: Sri Nandana Paradise (deep teal + gilt) */
+.ft {
+  background: var(--teal-deep, #0b2c33);
+  color: #c9d7d4;
+  font-family: var(--body, 'Manrope', sans-serif);
+}
+.ft a, .ft button { color: inherit; }
+
+/* call-to-action band */
+.ft-cta { border-bottom: 1px solid rgba(232, 213, 160, .16); }
+.ft-cta-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+  padding: 2.6rem 0;
+}
+.ft-cta-title {
+  margin: 0;
+  font-family: var(--display, 'Marcellus', serif);
+  font-size: clamp(1.8rem, 3.6vw, 2.9rem);
+  line-height: 1.15;
+  color: #fff;
+}
+.ft-cta-title em { font-style: italic; color: var(--gilt-pale, #e8d5a0); }
+.ft-cta-btn {
+  flex: none;
+  border: 0; cursor: pointer;
+  padding: 1.05rem 1.9rem;
+  border-radius: 99px;
+  font: 600 1rem/1 var(--body, 'Manrope', sans-serif);
+  color: var(--teal-deep, #0b2c33) !important;
+  background: linear-gradient(135deg, #e8d5a0 0%, #c6a052 55%, #a8853c 100%);
+  box-shadow: 0 10px 30px -12px rgba(198, 160, 82, .7);
+  transition: transform .2s, box-shadow .2s;
+}
+.ft-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -12px rgba(198, 160, 82, .85); }
+
+/* main columns */
+.ft-main {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1.15fr;
+  gap: 3rem 4rem;
+  padding: 3.6rem 0 2.8rem;
+}
+.ft-logo { width: 190px; margin: 0 0 1.4rem; }
+.ft-brand p { margin: 0 0 1.6rem; max-width: 40ch; font-size: .95rem; line-height: 1.7; }
+.ft-dev {
+  display: inline-flex; align-items: center; gap: 1rem;
+  padding: .8rem 1.1rem;
+  background: #bccacf; /* matches the Sri Nandana Infra logo background */
+  border-radius: 14px;
+}
+.ft-dev span { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: #3d5257; }
+.ft-dev img { width: 96px; }
+
+.ft-head {
+  margin: .4rem 0 1.3rem;
+  font: 600 .74rem/1 var(--body, 'Manrope', sans-serif);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gilt, #c6a052);
+}
+.ft-links {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: .85rem 1.5rem;
+}
+.ft-links a, .ft-links button {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  font: 400 .98rem/1.3 var(--body, 'Manrope', sans-serif);
+  color: #e6eeec; text-decoration: none;
+  transition: color .2s;
+}
+.ft-links a:hover, .ft-links button:hover { color: var(--gilt-pale, #e8d5a0); }
+
+.ft-contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.05rem; }
+.ft-contact li { display: flex; gap: .85rem; align-items: flex-start; font-size: .95rem; line-height: 1.5; color: #e6eeec; }
+.ft-contact .icon { flex: none; color: var(--gilt, #c6a052); margin-top: .1rem; }
+.ft-contact a { text-decoration: none; transition: color .2s; }
+.ft-contact a:hover { color: var(--gilt-pale, #e8d5a0); }
+
+.ft-disclaimer p { margin: 0; padding: 0 0 2rem; font-size: .76rem; line-height: 1.6; color: #8ea6a1; max-width: 90ch; }
+
+/* bottom bar */
+.ft-bottom { border-top: 1px solid rgba(232, 213, 160, .16); }
+.ft-bottom-inner {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.5rem 0 1.7rem;
+  font-size: .82rem; color: #8ea6a1;
+}
+.ft-bottom-inner p { margin: 0; }
+.ft-top { background: none; border: 0; cursor: pointer; padding: 0; font: inherit; color: #8ea6a1 !important; }
+.ft-top:hover { color: var(--gilt-pale, #e8d5a0) !important; }
+
+.ft :focus-visible { outline: 2px solid var(--gilt, #c6a052); outline-offset: 3px; border-radius: 4px; }
+
+/* responsive */
+@media (max-width: 960px) {
+  .ft-main { grid-template-columns: 1fr 1fr; }
+  .ft-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .ft-cta-inner { flex-direction: column; align-items: flex-start; padding: 2.2rem 0; }
+  .ft-main { grid-template-columns: 1fr; gap: 2.4rem; padding-top: 2.6rem; }
+  .ft-bottom-inner { padding-bottom: 5.4rem; } /* room for the mobile call bar */
+}
