@@ -68,7 +68,6 @@ export const AMENITY_LEGEND = [
   'Lawn',
   'Jogging track',
   'Medical plants',
-  'Birds & pet park',
   'Gym',
   'Indoor games',
   'Multipurpose hall',
