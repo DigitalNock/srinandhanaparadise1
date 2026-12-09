@@ -155,10 +155,6 @@ function Hero() {
               <dt>3 BHK</dt>
               <dd>1500 – 1650 sq.ft</dd>
             </div>
-            <div>
-              <dt>Open space</dt>
-              <dd>56%</dd>
-            </div>
           </dl>
           <div className="hero-actions reveal">
             <button
@@ -238,10 +234,7 @@ function Overview() {
               <dt data-count="25">25</dt>
               <dd>Homes per floor</dd>
             </div>
-            <div>
-              <dt data-count="56">56</dt>
-              <dd>% open space</dd>
-            </div>
+
             <div>
               <dt data-count="20">20</dt>
               <dd>Amenities</dd>

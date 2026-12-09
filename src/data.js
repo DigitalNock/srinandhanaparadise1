@@ -47,7 +47,6 @@ export const HIGHLIGHTS = [
   { title: 'No common wall', note: 'Between homes' },
   { title: 'RERA', note: 'Approved' },
   { title: '100%', note: 'Vastu' },
-  { title: '56%', note: 'Open space' },
   { title: 'E-Khatha', note: 'Flats' },
 ]
 
