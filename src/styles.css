@@ -1052,8 +1052,8 @@ p {
   border: 0;
 }
 .loc-frame img {
-  object-fit: cover;
-  object-position: 30% 50%;
+  object-fit: fill;
+  object-position: 100%;
 }
 .loc-card-foot {
   display: flex;
