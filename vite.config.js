@@ -48,5 +48,12 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     assetsInlineLimit: 0,
+    // two pages: the landing page and the separate thank-you page (/thank-you/)
+    rollupOptions: {
+      input: {
+        main: resolve('index.html'),
+        thankyou: resolve('thank-you/index.html'),
+      },
+    },
   },
 })

@@ -1,0 +1,129 @@
+/* Thank-you page (/thank-you/) – uses the colours and buttons from styles.css */
+.ty {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.25rem 4rem;
+  overflow: hidden;
+  background-color: var(--teal-deep);
+  color: #fff;
+}
+.ty-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 60%;
+  animation: ty-zoom 10s ease-out forwards;
+}
+.ty-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(11, 44, 51, 0.72) 0%, rgba(11, 44, 51, 0.94) 70%),
+    var(--leaf-pattern);
+  background-size: auto, 320px;
+}
+.ty-card {
+  position: relative;
+  width: min(100%, 620px);
+  padding: 2.5rem 2rem 2rem;
+  text-align: center;
+  background: rgba(11, 44, 51, 0.78);
+  border: 1px solid rgba(232, 213, 160, 0.28);
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: ty-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.ty-logo {
+  width: 220px;
+  height: auto;
+  margin: 0 auto 1.6rem;
+}
+.ty-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--gilt);
+  color: var(--teal-deep);
+  box-shadow: 0 0 0 10px rgba(198, 160, 82, 0.15);
+  animation: ty-pop 0.7s 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.ty-title {
+  margin: 1.4rem 0 0.6rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--fs-3xl);
+  line-height: 1.1;
+  color: #fff;
+}
+.ty-text {
+  margin: 0 auto;
+  max-width: 30rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+.ty-text strong {
+  color: var(--gilt-pale);
+  white-space: nowrap;
+}
+.ty-note {
+  margin: 0.8rem auto 0;
+  max-width: 30rem;
+  font-size: var(--fs-sm);
+  color: rgba(255, 255, 255, 0.6);
+}
+.ty-actions {
+  margin-top: 1.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.ty-call {
+  margin: 1.6rem 0 0;
+  font-size: var(--fs-sm);
+  color: rgba(255, 255, 255, 0.6);
+}
+.ty-call a {
+  color: var(--gilt-pale);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ty-rera {
+  position: relative;
+  margin: 1.5rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.45);
+  text-align: center;
+}
+@media (max-width: 520px) {
+  .ty-card {
+    padding: 2rem 1.25rem 1.6rem;
+  }
+  .ty-actions .btn {
+    width: 100%;
+  }
+}
+@keyframes ty-zoom {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+@keyframes ty-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ty-pop {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}

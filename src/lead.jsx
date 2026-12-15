@@ -56,13 +56,15 @@ export const MODAL_COPY = {
   },
 };
 
-function triggerDownload() {
-  const a = document.createElement("a");
-  a.href = PROJECT.brochure;
-  a.download = "Sri-Nandana-Paradise-Brochure.pdf";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+// After a successful enquiry the visitor is sent to the separate thank-you page.
+// Its details are passed in sessionStorage so that page can greet them by name.
+export const THANKYOU_KEY = "snp_thankyou";
+const THANKYOU_URL = `${import.meta.env.BASE_URL}thank-you/`;
+
+function goToThankYou(details) {
+  store.set("sessionStorage", THANKYOU_KEY, JSON.stringify(details));
+  // short pause so the gtag / fbq lead events can be sent before the page changes
+  setTimeout(() => window.location.assign(THANKYOU_URL), 300);
 }
 
 export function LeadProvider({ children, ready = true }) {
@@ -78,7 +80,6 @@ export function LeadProvider({ children, ready = true }) {
     setUnlocked(true);
     store.set("localStorage", UNLOCK_KEY, "1");
     store.set("sessionStorage", POPUP_KEY, "1");
-    if (source === "brochure") triggerDownload();
     try {
       window.gtag?.("event", "generate_lead", { form_source: source });
       window.fbq?.("track", "Lead", {
@@ -166,7 +167,7 @@ export function LeadForm({
     website: "",
   });
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [status, setStatus] = useState("idle"); // idle | sending | redirecting | error
   const [serverMsg, setServerMsg] = useState("");
   const idp = `f-${useId().replace(/:/g, "")}`;
 
@@ -226,9 +227,14 @@ export function LeadForm({
             : data.message || "The enquiry could not be sent.",
         );
       }
-      setStatus("sent");
+      setStatus("redirecting");
       onLeadSuccess(source);
-      onDone?.();
+      goToThankYou({
+        name: values.name.trim(),
+        phone: values.phone.replace(/[\s-]/g, ""),
+        configuration: values.configuration,
+        source,
+      });
     } catch (err) {
       setStatus("error");
       if (err instanceof TypeError)
@@ -238,24 +244,6 @@ export function LeadForm({
       setServerMsg(`${err.message} You can also call ${PROJECT.phone}.`);
     }
   };
-
-  if (status === "sent") {
-    return (
-      <div className={`form-done ${dark ? "on-dark" : ""}`} role="status">
-        <p className="form-done-title">
-          Thank you, {values.name.split(" ")[0]}.
-        </p>
-        <p>
-          {source === "brochure"
-            ? "Your brochure download has started. "
-            : source === "floorplan"
-              ? "The floor plans are now unlocked. "
-              : ""}
-          Our team will call you shortly on {values.phone}.
-        </p>
-      </div>
-    );
-  }
 
   return (
     <form
@@ -381,9 +369,13 @@ export function LeadForm({
       <button
         className="btn btn-gold full"
         type="submit"
-        disabled={status === "sending"}
+        disabled={status === "sending" || status === "redirecting"}
       >
-        {status === "sending" ? "Sending…" : button}
+        {status === "sending"
+          ? "Sending…"
+          : status === "redirecting"
+            ? "Thank you! Redirecting…"
+            : button}
       </button>
       {status === "error" && (
         <p className="err full" role="alert">
